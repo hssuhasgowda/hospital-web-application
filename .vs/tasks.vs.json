@@ -1,0 +1,10 @@
+{
+  "version": "0.2.1",
+  "tasks": [
+    {
+      "taskLabel": "task-Hospital",
+      "appliesTo": "src/Hospital.Web/",
+      "type": "launch"
+    }
+  ]
+}

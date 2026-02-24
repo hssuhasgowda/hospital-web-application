@@ -1,0 +1,15 @@
+C:\MyProjects\HospitalSystem\src\Hospital.Application\bin\Debug\net10.0\Hospital.Application.deps.json
+C:\MyProjects\HospitalSystem\src\Hospital.Application\bin\Debug\net10.0\Hospital.Application.dll
+C:\MyProjects\HospitalSystem\src\Hospital.Application\bin\Debug\net10.0\Hospital.Application.pdb
+C:\MyProjects\HospitalSystem\src\Hospital.Application\bin\Debug\net10.0\Hospital.Domain.dll
+C:\MyProjects\HospitalSystem\src\Hospital.Application\bin\Debug\net10.0\Hospital.Domain.pdb
+C:\MyProjects\HospitalSystem\src\Hospital.Application\obj\Debug\net10.0\Hospital.Application.csproj.AssemblyReference.cache
+C:\MyProjects\HospitalSystem\src\Hospital.Application\obj\Debug\net10.0\Hospital.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\MyProjects\HospitalSystem\src\Hospital.Application\obj\Debug\net10.0\Hospital.Application.AssemblyInfoInputs.cache
+C:\MyProjects\HospitalSystem\src\Hospital.Application\obj\Debug\net10.0\Hospital.Application.AssemblyInfo.cs
+C:\MyProjects\HospitalSystem\src\Hospital.Application\obj\Debug\net10.0\Hospital.Application.csproj.CoreCompileInputs.cache
+C:\MyProjects\HospitalSystem\src\Hospital.Application\obj\Debug\net10.0\Hospital.EB8C294B.Up2Date
+C:\MyProjects\HospitalSystem\src\Hospital.Application\obj\Debug\net10.0\Hospital.Application.dll
+C:\MyProjects\HospitalSystem\src\Hospital.Application\obj\Debug\net10.0\refint\Hospital.Application.dll
+C:\MyProjects\HospitalSystem\src\Hospital.Application\obj\Debug\net10.0\Hospital.Application.pdb
+C:\MyProjects\HospitalSystem\src\Hospital.Application\obj\Debug\net10.0\ref\Hospital.Application.dll
