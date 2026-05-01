@@ -1,6 +1,3 @@
-using Hospital.Application.Appointments.Interfaces;
-using Hospital.Infrastructure.Persistence;
-using Hospital.Infrastructure.Repositories.Appointments;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -13,10 +10,10 @@ public static class DependencyInjection
     {
         var connectionString = configuration.GetConnectionString("DefaultConnection");
 
-        services.AddDbContext<HospitalDbContext>(options =>
-            options.UseSqlServer(connectionString));
+        //services.AddDbContext<HospitalDbContext>(options =>
+        //    options.UseSqlServer(connectionString));
 
-        services.AddScoped<IAppointmentRepository, AppointmentRepository>();
+      
 
         return services;
     }

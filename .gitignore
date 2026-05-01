@@ -1,0 +1,18 @@
+# Build folders
+bin/
+obj/
+
+# VS files
+.vs/
+*.user
+*.suo
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Ignore external repo
+web-pms-invoicing/
