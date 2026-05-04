@@ -1,59 +1,38 @@
-using Hospital.Web.Components;
-using Hospital.Infrastructure;
-using Microsoft.AspNetCore.Identity;
 using Hospital.Application.Extensions;
+using Hospital.Infrastructure;
+using Hospital.Web.Components;
+using Hospital.Web.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+//  Register Database (DbContext inside this)
+builder.Services.AddDatabase(builder.Configuration);
+
+//  Register Application & Infrastructure layers
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
-// TODO: Commented out due to missing ApplicationUser and HospitalDbContext classes
-// builder.Services.AddIdentityCore<ApplicationUser>(options =>
-//     {
-//         options.Password.RequireDigit = true;
-//         options.Password.RequireUppercase = false;
-//         options.Password.RequireNonAlphanumeric = false;
-//         options.Password.RequiredLength = 6;
-//     })
-//     .AddRoles<IdentityRole>()
-//     .AddEntityFrameworkStores<HospitalDbContext>()
-//     .AddSignInManager()
-//     .AddDefaultTokenProviders();
-
-// TODO: Commented out due to missing Identity configuration
-// builder.Services.AddAuthentication();
-// builder.Services.AddAuthorization();
-// builder.Services.AddCascadingAuthenticationState();
-
+//  Add Razor Components (Server-side Blazor)
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
 var app = builder.Build();
 
-//using (var scope = app.Services.CreateScope())
-//{
-//    var services = scope.ServiceProvider;
-//    await IdentitySeeder.SeedAsync(services);
-//}
-
-// Configure the HTTP request pipeline.
+//  Error handling (Production)
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
-app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
-app.UseHttpsRedirection();
 
+//  Status code handling
+app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
+
+//  Middleware
+app.UseHttpsRedirection();
 app.UseAntiforgery();
 
-// TODO: Commented out due to missing Identity configuration
-// app.UseAuthentication();
-// app.UseAuthorization();
-
+//Static files + Razor components
 app.MapStaticAssets();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
