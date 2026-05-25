@@ -1,0 +1,24 @@
+<section id="departments" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <div class="reveal flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+        <div class="max-w-xl">
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal-accent">Departments</p>
+            <h2 class="mt-3 font-display text-3xl font-bold text-slate-900 sm:text-4xl">Centers of excellence</h2>
+            <p class="mt-3 text-slate-600">Deep clinical programs with dedicated teams, protocols, and infrastructure for every stage of care.</p>
+        </div>
+        <a href="/departments" class="inline-flex items-center gap-2 rounded-full border border-medical/20 bg-white px-5 py-2.5 text-sm font-bold text-medical shadow-sm transition hover:bg-medical hover:text-white">
+            View all departments <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        @foreach (var d in SiteContent.Departments.Take(Compact ? 4 : 8))
+        {
+            <div class="reveal">
+                <DepartmentCard Department="d" />
+            </div>
+        }
+    </div>
+</section>
+
+@code {
+    [Parameter] public bool Compact { get; set; } = true;
+}

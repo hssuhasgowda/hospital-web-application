@@ -1,6 +1,3 @@
 <Solution>
-  <Project Path="Hospital.Application/Hospital.Application.csproj" />
-  <Project Path="Hospital.Domain/Hospital.Domain.csproj" />
-  <Project Path="Hospital.Infrastructure/Hospital.Infrastructure.csproj" />
-  <Project Path="Hospital.Web/Hospital.Web.csproj" />
+  <Project DefaultStartup="true" Path="Hospital.Web/Hospital.Web.csproj" />
 </Solution>

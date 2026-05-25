@@ -1,0 +1,20 @@
+<section class="bg-slate-900 py-20 text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center">
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal-accent">Our doctors</p>
+            <h2 class="mt-3 font-display text-3xl font-bold sm:text-4xl">Leaders you can trust</h2>
+            <p class="mx-auto mt-3 max-w-2xl text-slate-300">Internationally trained specialists collaborating across disciplines for safer, faster recoveries.</p>
+        </div>
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            @foreach (var doc in SiteContent.Doctors.Take(4))
+            {
+                <DoctorTeamCard Doctor="doc" OnDarkBackground="true" ShowFooter="true" />
+            }
+        </div>
+        <div class="mt-10 text-center">
+            <a href="/doctors" class="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+                Meet the full medical board <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+        </div>
+    </div>
+</section>

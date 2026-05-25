@@ -1,0 +1,74 @@
+<section class="relative overflow-hidden bg-slate-900">
+    <div class="absolute inset-0">
+        <img src="@ImageUrl" alt="" class="h-full w-full object-cover opacity-60" loading="eager" />
+        <div class="absolute inset-0 hero-gradient"></div>
+        <div class="pointer-events-none absolute -left-32 top-1/4 h-72 w-72 rounded-full bg-teal-accent/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-medical-light/30 blur-3xl"></div>
+    </div>
+
+    <div class="relative mx-auto flex max-w-7xl flex-col gap-12 px-4 py-20 sm:px-6 lg:flex-row lg:items-center lg:gap-16 lg:px-8 lg:py-28">
+        <div class="max-w-2xl text-white">
+            <p class="reveal reveal-delay-1 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-teal-accent">
+                <span class="h-1.5 w-1.5 rounded-full bg-teal-accent"></span>
+                @Badge
+            </p>
+            <h1 class="reveal reveal-delay-2 mt-6 font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+                @Title
+            </h1>
+            <p class="reveal reveal-delay-3 mt-6 max-w-xl text-base leading-relaxed text-slate-200/90 sm:text-lg">
+                @Subtitle
+            </p>
+            <div class="reveal reveal-delay-3 mt-8 flex flex-wrap gap-4">
+                <a href="@PrimaryHref" class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-medical shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl">
+                    @PrimaryLabel <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+                <a href="@SecondaryHref" class="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/15">
+                    <i class="fa-regular fa-circle-play"></i> @SecondaryLabel
+                </a>
+            </div>
+            <dl class="reveal mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/15 pt-8 text-sm">
+                <div>
+                    <dt class="text-slate-400">Emergency</dt>
+                    <dd class="mt-1 font-semibold text-white">24/7</dd>
+                </div>
+                <div>
+                    <dt class="text-slate-400">Helpline</dt>
+                    <dd class="mt-1 font-semibold text-white">1800-000-000</dd>
+                </div>
+                <div>
+                    <dt class="text-slate-400">Beds</dt>
+                    <dd class="mt-1 font-semibold text-white">850+</dd>
+                </div>
+            </dl>
+        </div>
+
+        <div class="reveal relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none lg:flex-1">
+            <div class="animate-float relative rounded-[2rem] border border-white/15 bg-white/10 p-4 shadow-2xl backdrop-blur-md">
+                <div class="overflow-hidden rounded-2xl">
+                    <img src="@CardImageUrl" alt="Hospital care" class="aspect-[4/5] w-full object-cover sm:aspect-video lg:aspect-[5/4]" loading="lazy" />
+                </div>
+                <div class="absolute -bottom-4 -left-4 flex max-w-[16rem] items-start gap-3 rounded-2xl bg-white p-4 text-slate-800 shadow-soft sm:-left-6">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-soft text-medical">
+                        <i class="fa-solid fa-shield-heart"></i>
+                    </span>
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-wide text-medical">Accredited care</p>
+                        <p class="mt-1 text-xs leading-snug text-slate-600">NABH-inspired protocols across critical pathways.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter] public string Badge { get; set; } = "NABH-inspired standards";
+    [Parameter] public string Title { get; set; } = "Healing with heart, backed by science.";
+    [Parameter] public string Subtitle { get; set; } = "Advanced multi-specialty hospital with compassionate teams, modern theatres, and seamless patient journeys.";
+    [Parameter] public string ImageUrl { get; set; } = "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1600&q=80";
+    [Parameter] public string CardImageUrl { get; set; } = "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1200&q=80";
+    [Parameter] public string PrimaryLabel { get; set; } = "Book appointment";
+    [Parameter] public string PrimaryHref { get; set; } = "/appointment?mode=visit";
+    [Parameter] public string SecondaryLabel { get; set; } = "Virtual tour";
+    [Parameter] public string SecondaryHref { get; set; } = "/gallery";
+}

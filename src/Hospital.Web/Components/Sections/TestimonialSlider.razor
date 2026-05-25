@@ -1,0 +1,34 @@
+<section class="border-y border-slate-100 bg-slate-50 py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col gap-4 text-center sm:text-left lg:flex-row lg:items-end lg:justify-between">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal-accent">Testimonials</p>
+                <h2 class="mt-2 font-display text-3xl font-bold text-slate-900 sm:text-4xl">Stories from our community</h2>
+            </div>
+            <p class="max-w-md text-sm text-slate-600 lg:text-right">Swipe on mobile — curated feedback from patients, parents, and partners.</p>
+        </div>
+        <div class="testimonial-track mt-10 flex gap-5 overflow-x-auto pb-2">
+            @foreach (var t in SiteContent.Testimonials)
+            {
+                <article class="testimonial-card min-w-[min(100%,20rem)] shrink-0 rounded-2xl border border-slate-100 bg-white p-6 shadow-card sm:min-w-[22rem]">
+                    <div class="flex text-amber-400">
+                        @for (var i = 0; i < t.Rating; i++)
+                        {
+                            <i class="fa-solid fa-star text-sm"></i>
+                        }
+                    </div>
+                    <p class="mt-4 text-sm leading-relaxed text-slate-700">“@t.Quote”</p>
+                    <div class="mt-6 flex items-center gap-3">
+                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-soft font-display text-sm font-bold text-medical">
+                            @(t.Name.Length > 0 ? t.Name.Substring(0, 1) : "?")
+                        </span>
+                        <div>
+                            <p class="text-sm font-semibold text-slate-900">@t.Name</p>
+                            <p class="text-xs text-slate-500">@t.Role</p>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>

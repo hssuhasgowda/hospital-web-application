@@ -1,0 +1,22 @@
+<a href="/departments/@Department.Slug" class="group block h-full">
+    <article class="card-lift flex h-full flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-card">
+        <div class="img-zoom relative aspect-[16/10]">
+            <img src="@Department.ImageUrl" alt="@Department.Name" class="h-full w-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-80 transition group-hover:opacity-100"></div>
+            <span class="absolute left-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/95 text-medical shadow-md">
+                <i class="@Department.IconClass text-lg"></i>
+            </span>
+        </div>
+        <div class="flex flex-1 flex-col p-5">
+            <h3 class="font-display text-lg font-bold text-slate-900 group-hover:text-medical">@Department.Name</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">@Department.Summary</p>
+            <span class="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-medical">
+                Explore <i class="fa-solid fa-arrow-right text-[10px] transition group-hover:translate-x-1"></i>
+            </span>
+        </div>
+    </article>
+</a>
+
+@code {
+    [Parameter, EditorRequired] public DepartmentModel Department { get; set; } = default!;
+}

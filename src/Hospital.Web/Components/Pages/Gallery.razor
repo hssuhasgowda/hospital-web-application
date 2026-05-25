@@ -1,0 +1,23 @@
+@page "/gallery"
+
+<PageTitle>Gallery — CarePoint Hospital</PageTitle>
+
+<div class="page-enter">
+    <BreadcrumbBar Title="Gallery" Subtitle="Architecture, technology, and human moments across our campus." />
+    <PageHero Title="A campus designed for healing"
+              Subtitle="Tap any image to open the lightbox preview — static UI pattern."
+              Eyebrow="Inside CarePoint"
+              ImageUrl="https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=1600&q=80" />
+
+    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="columns-1 gap-4 sm:columns-2 lg:columns-3">
+            @foreach (var url in SiteContent.GalleryImages)
+            {
+                <button type="button" data-gallery-open data-src="@url"
+                        class="img-zoom group mb-4 w-full break-inside-avoid overflow-hidden rounded-2xl border border-slate-100 bg-slate-100 text-left shadow-card outline-none ring-medical/0 transition hover:ring-4 focus-visible:ring-4">
+                    <img src="@url" alt="Hospital gallery" class="w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
+                </button>
+            }
+        </div>
+    </section>
+</div>

@@ -1,0 +1,57 @@
+<article class="@CardClass">
+    <div class="cursor-pointer transition hover:opacity-95"
+         data-doctor-profile-open
+         data-img="@StaticWebPath.Resolve(Doctor.ImageUrl)"
+         data-name="@Doctor.Name"
+         data-title="@Doctor.Title"
+         data-specialty="@Doctor.Specialty"
+         data-experience="@Doctor.Experience"
+         data-highlights="@string.Join('|', Doctor.Highlights)"
+         role="button"
+         tabindex="0"
+         aria-label="View profile for @Doctor.Name">
+        <div class="img-zoom relative mx-auto mb-5 h-40 w-40 sm:h-44 sm:w-44">
+            <img src="@StaticWebPath.Resolve(Doctor.ImageUrl)"
+                 alt="@Doctor.Name"
+                 class="h-full w-full rounded-full object-cover object-center shadow-lg ring-4 transition group-hover:ring-teal-accent/60 @(RingClass)"
+                 loading="lazy"
+                 width="176"
+                 height="176" />
+            <span class="pointer-events-none absolute inset-0 rounded-full bg-medical/0 transition group-hover:bg-medical/10"></span>
+            <span class="absolute bottom-1 right-1 flex h-9 w-9 items-center justify-center rounded-full bg-medical text-sm text-white shadow-md ring-2 ring-white">
+                <i class="fa-solid fa-user-doctor"></i>
+            </span>
+        </div>
+        <div class="text-center">
+            <h3 class="font-display text-lg font-bold leading-snug @(OnDarkBackground ? "text-white" : "text-slate-900")">@Doctor.Name</h3>
+            <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-teal-accent">@Doctor.Specialty</p>
+            <p class="mt-1 text-sm @(OnDarkBackground ? "text-slate-300" : "text-slate-600")">@Doctor.Title</p>
+            <p class="mt-2 inline-flex items-center gap-1 rounded-full bg-medical/10 px-3 py-1 text-xs font-bold text-medical">
+                <i class="fa-regular fa-clock"></i> @Doctor.Experience
+            </p>
+        </div>
+    </div>
+    @if (ShowFooter)
+    {
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-2 border-t pt-4 @(OnDarkBackground ? "border-white/10" : "border-slate-100")">
+            <span class="text-xs @(OnDarkBackground ? "text-slate-400" : "text-slate-500")">Tap photo for larger view</span>
+            <a href="/appointment?mode=visit" class="rounded-full bg-medical px-4 py-2 text-xs font-bold text-white shadow-md transition hover:bg-medical-dark">
+                Consultation
+            </a>
+        </div>
+    }
+</article>
+
+@code {
+    [Parameter, EditorRequired] public DoctorModel Doctor { get; set; } = default!;
+
+    [Parameter] public bool OnDarkBackground { get; set; }
+
+    [Parameter] public bool ShowFooter { get; set; } = true;
+
+    private string CardClass => OnDarkBackground
+        ? "group reveal rounded-2xl border border-white/15 bg-white/5 p-6 shadow-none backdrop-blur-sm"
+        : "group reveal rounded-2xl border border-slate-100 bg-white p-6 shadow-card";
+
+    private string RingClass => OnDarkBackground ? "ring-white/20" : "ring-medical/10";
+}

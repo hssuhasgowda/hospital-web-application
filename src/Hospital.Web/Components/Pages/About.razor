@@ -1,0 +1,157 @@
+@page "/about"
+
+<PageTitle>About — CarePoint Hospital</PageTitle>
+
+<div class="page-enter">
+    <BreadcrumbBar Title="About us" Subtitle="Heritage, purpose, and the people behind every healing moment." />
+    <PageHero Title="Advancing care with integrity since 1981"
+              Subtitle="From a single specialty clinic to a tertiary referral hub — our promise remains: clinical rigor with human warmth."
+              Eyebrow="Our story"
+              ImageUrl="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1600&q=80" />
+
+    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="reveal grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div class="space-y-4">
+                <h2 class="font-display text-2xl font-bold text-slate-900 sm:text-3xl">A hospital shaped by the community</h2>
+                <p class="text-slate-600 leading-relaxed">
+                    CarePoint Hospital began as a neighborhood cardiac program and grew into a multi-tower campus serving the region. Today, we combine academic rigor with hospitality-grade service — because recovery happens faster when patients feel seen.
+                </p>
+                <p class="text-slate-600 leading-relaxed">
+                    Our teams collaborate across cardiology, neurosciences, orthopedics, women’s health, pediatrics, and critical care — with shared protocols, unified records, and a culture of safety huddles at every shift change.
+                </p>
+            </div>
+            <div class="img-zoom overflow-hidden rounded-[2rem] shadow-soft">
+                <img src="https://images.pexels.com/photos/7088484/pexels-photo-7088484.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Care team" class="aspect-video w-full object-cover lg:aspect-[5/4]" loading="lazy" />
+            </div>
+        </div>
+    </section>
+
+    <section id="mission" class="border-y border-slate-100 bg-white py-16">
+        <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+            <div class="reveal rounded-3xl border border-slate-100 bg-gradient-to-br from-teal-soft/60 to-white p-8 shadow-card">
+                <p class="text-xs font-bold uppercase tracking-[0.22em] text-medical">Mission</p>
+                <h3 class="mt-3 font-display text-2xl font-bold text-slate-900">Deliver precise, compassionate care — every patient, every time.</h3>
+                <p class="mt-4 text-sm leading-relaxed text-slate-600">We invest in people, platforms, and processes that reduce uncertainty for families navigating complex illness.</p>
+            </div>
+            <div class="reveal rounded-3xl border border-slate-100 bg-slate-900 p-8 text-white shadow-soft">
+                <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal-accent">Vision</p>
+                <h3 class="mt-3 font-display text-2xl font-bold">Be the most trusted healing destination in the region.</h3>
+                <p class="mt-4 text-sm leading-relaxed text-slate-300">Through research partnerships, digital access, and community outreach, we aim to keep advanced care local and equitable.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="reveal text-center">
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal-accent">Achievements</p>
+            <h2 class="mt-2 font-display text-3xl font-bold text-slate-900">Milestones that matter</h2>
+        </div>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            @foreach (var card in AchievementCards)
+            {
+                <div class="reveal card-lift rounded-2xl border border-slate-100 bg-white p-6 text-center shadow-card">
+                    <p class="font-display text-3xl font-bold text-medical">@card.Value</p>
+                    <p class="mt-2 text-sm font-semibold text-slate-900">@card.Title</p>
+                    <p class="mt-1 text-xs text-slate-500">@card.Caption</p>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="bg-slate-50 py-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="reveal text-center">
+                <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal-accent">Timeline</p>
+                <h2 class="mt-2 font-display text-3xl font-bold text-slate-900">Four decades of progress</h2>
+            </div>
+            <div class="relative mx-auto mt-12 max-w-3xl space-y-8 border-l border-medical/20 pl-8">
+                @foreach (var step in Timeline)
+                {
+                    <div class="reveal relative">
+                        <span class="absolute -left-[39px] top-1 flex h-5 w-5 items-center justify-center rounded-full border-4 border-white bg-teal-accent shadow"></span>
+                        <p class="text-xs font-bold uppercase tracking-wider text-medical">@step.Year</p>
+                        <h3 class="mt-1 font-display text-lg font-semibold text-slate-900">@step.Title</h3>
+                        <p class="mt-1 text-sm text-slate-600">@step.Text</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal-accent">Infrastructure</p>
+                <h2 class="mt-2 font-display text-3xl font-bold text-slate-900">Built for complexity</h2>
+                <p class="mt-3 max-w-xl text-slate-600">Hybrid theatres, smart ICUs, and resilient utilities engineered for continuity of care.</p>
+            </div>
+        </div>
+        <div class="mt-8 grid gap-6 lg:grid-cols-3">
+            @foreach (var item in InfraItems)
+            {
+                <div class="reveal rounded-2xl border border-slate-100 bg-white p-6 shadow-card">
+                    <i class="@item.Icon text-2xl text-medical"></i>
+                    <h3 class="mt-3 font-display text-lg font-semibold text-slate-900">@item.Title</h3>
+                    <p class="mt-2 text-sm text-slate-600">@item.Text</p>
+                </div>
+            }
+        </div>
+        <div class="mt-10">
+            <LoadingSkeleton />
+        </div>
+    </section>
+
+    <section id="leadership" class="border-t border-slate-100 bg-white py-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="reveal text-center">
+                <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal-accent">Leadership</p>
+                <h2 class="mt-2 font-display text-3xl font-bold text-slate-900">Guided by clinicians &amp; caregivers</h2>
+            </div>
+            <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach (var leader in Leaders)
+                {
+                    <div class="reveal card-lift rounded-2xl border border-slate-100 bg-slate-50 p-6 text-center">
+                        <div class="mx-auto h-20 w-20 overflow-hidden rounded-full border-4 border-white shadow-md">
+                            <img src="@leader.Image" alt="@leader.Name" class="h-full w-full object-cover" loading="lazy" />
+                        </div>
+                        <h3 class="mt-4 font-display text-lg font-bold text-slate-900">@leader.Name</h3>
+                        <p class="text-sm font-semibold text-medical">@leader.Role</p>
+                        <p class="mt-3 text-sm text-slate-600">@leader.Bio</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+</div>
+
+@code {
+    private readonly (string Year, string Title, string Text)[] Timeline =
+    [
+        ("1981", "Community cardiac program", "Founded with a focus on preventive cardiology and rehabilitation."),
+        ("1998", "Tertiary expansion", "Added neurosciences, orthopedics, and a dedicated mother–child wing."),
+        ("2012", "Digital transformation", "Unified EMR, tele-ICU monitoring, and patient-facing portals."),
+        ("2024", "Smart campus upgrade", "Hybrid theatres, robotics-ready suites, and expanded emergency bays.")
+    ];
+
+    private readonly (string Value, string Title, string Caption)[] AchievementCards =
+    [
+        ("4.9 / 5", "Patient experience", "Rolling 12-month outpatient surveys"),
+        ("A+", "Infection benchmarks", "Compared to national peer cohorts"),
+        ("120+", "Specialists", "Across core super-specialties"),
+        ("24/7", "Command center", "Bed & capacity orchestration")
+    ];
+
+    private readonly (string Icon, string Title, string Text)[] InfraItems =
+    [
+        ("fa-solid fa-bolt", "Resilient utilities", "Dual power feeds, on-site oxygen plants, and surgical air quality monitoring."),
+        ("fa-solid fa-bed-pulse", "Level-III ICU", "Negative-pressure rooms, CRRT, and ECMO-ready infrastructure."),
+        ("fa-solid fa-x-ray", "Integrated imaging", "Subspecialty reads with rapid turnaround for emergency pathways.")
+    ];
+
+    private readonly (string Name, string Role, string Bio, string Image)[] Leaders =
+    [
+        ("Dr. Kavitha Menon", "Managing Director & CEO", "Health systems leader focused on quality, access, and caregiver wellbeing.", "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80"),
+        ("Dr. Rohan Desai", "Chief of Medical Affairs", "Internist driving protocol harmonization across departments.", "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80"),
+        ("Ms. Anita George", "Chief Nursing Officer", "Champion of bedside empowerment and continuous education.", "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80")
+    ];
+}

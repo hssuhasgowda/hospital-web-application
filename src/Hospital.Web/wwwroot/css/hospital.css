@@ -1,0 +1,147 @@
+/* CarePoint Hospital — premium static layer on Tailwind */
+
+:root {
+  --medical: #0f4c81;
+  --medical-dark: #0a3558;
+  --teal-accent: #2dd4bf;
+}
+
+::selection {
+  background: rgba(45, 212, 191, 0.35);
+  color: #0c1222;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Navbar click dropdowns */
+.nav-dropdown > summary {
+  list-style: none;
+}
+
+.nav-dropdown[open] > summary {
+  background-color: #ccfbf1;
+  color: #0f4c81;
+}
+
+.nav-dropdown .absolute {
+  pointer-events: auto;
+}
+
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+
+.hero-gradient {
+  background: linear-gradient(120deg, rgba(15, 76, 129, 0.92) 0%, rgba(10, 53, 88, 0.88) 45%, rgba(15, 76, 129, 0.55) 100%);
+}
+
+.glass-nav {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.card-lift {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 20px 50px -15px rgba(15, 76, 129, 0.28);
+}
+
+.img-zoom {
+  overflow: hidden;
+}
+
+.img-zoom img {
+  transition: transform 0.55s ease;
+}
+
+.img-zoom:hover img {
+  transform: scale(1.07);
+}
+
+.testimonial-track {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.testimonial-track::-webkit-scrollbar {
+  display: none;
+}
+
+.testimonial-card {
+  scroll-snap-align: start;
+}
+
+.counter-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #e2e8f0 0%, #f1f5f9 50%, #e2e8f0 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.lightbox-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.lightbox-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.page-enter {
+  animation: pageEnter 0.45s ease-out both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sticky-cta-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.doctor-profile-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.doctor-profile-dialog {
+  margin: auto;
+  outline: none;
+}

@@ -1,0 +1,27 @@
+<section class="bg-white py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal-accent">Insights</p>
+                <h2 class="mt-2 font-display text-3xl font-bold text-slate-900 sm:text-4xl">Health journal</h2>
+            </div>
+            <a href="#" class="inline-flex items-center gap-2 text-sm font-bold text-medical">View all articles <i class="fa-solid fa-arrow-right text-xs"></i></a>
+        </div>
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+            @foreach (var post in SiteContent.BlogPosts)
+            {
+                <article class="reveal card-lift flex h-full flex-col overflow-hidden rounded-2xl border border-slate-100 bg-slate-50 shadow-card">
+                    <div class="img-zoom aspect-[16/10]">
+                        <img src="@post.ImageUrl" alt="" class="h-full w-full object-cover" loading="lazy" />
+                    </div>
+                    <div class="flex flex-1 flex-col p-5">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-teal-accent">@post.Category</span>
+                        <h3 class="mt-2 font-display text-lg font-semibold text-slate-900">@post.Title</h3>
+                        <p class="mt-2 flex-1 text-sm text-slate-600">@post.Excerpt</p>
+                        <p class="mt-4 text-xs font-medium text-slate-400">@post.Date</p>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>

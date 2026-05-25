@@ -1,0 +1,48 @@
+<section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+        <div class="reveal relative">
+            <div class="img-zoom relative overflow-hidden rounded-[2rem] shadow-soft">
+                <img src="@ImageUrl" alt="Hospital atrium" class="aspect-[4/3] w-full object-cover" loading="lazy" />
+            </div>
+            <div class="absolute -bottom-6 right-6 hidden rounded-2xl bg-white p-5 shadow-card sm:block">
+                <p class="font-display text-3xl font-bold text-medical">45+</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Years of community trust</p>
+            </div>
+        </div>
+        <div class="reveal reveal-delay-1 space-y-6">
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal-accent">About CarePoint Hospital</p>
+            <h2 class="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+                @Heading
+            </h2>
+            <p class="text-base leading-relaxed text-slate-600">
+                @Body
+            </p>
+            <ul class="grid gap-4 sm:grid-cols-2">
+                @foreach (var item in Bullets)
+                {
+                    <li class="flex gap-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm card-lift">
+                        <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-soft text-medical">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <span class="text-sm font-medium text-slate-700">@item</span>
+                    </li>
+                }
+            </ul>
+            <a href="/about" class="inline-flex items-center gap-2 text-sm font-bold text-medical transition hover:gap-3">
+                Discover our story <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter] public string Heading { get; set; } = "Where clinical excellence meets human warmth.";
+    [Parameter] public string Body { get; set; } = "From preventive health programs to complex tertiary procedures, CarePoint Hospital unites advanced technology with multidisciplinary teams who listen first — then treat with precision.";
+    [Parameter] public string ImageUrl { get; set; } = "https://images.unsplash.com/photo-1586773860418-d372322d6fce?w=1200&q=80";
+    [Parameter] public string[] Bullets { get; set; } =
+    [
+        "Dedicated patient navigators",
+        "Modular ICU & hybrid theatres",
+        "Integrated digital health records"
+    ];
+}

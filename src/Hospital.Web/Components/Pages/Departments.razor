@@ -1,0 +1,21 @@
+@page "/departments"
+
+<PageTitle>Departments — CarePoint Hospital</PageTitle>
+
+<div class="page-enter">
+    <BreadcrumbBar Title="Departments" Subtitle="Specialized centers with dedicated teams, protocols, and infrastructure." />
+    <PageHero Title="Clinical depth across every major specialty"
+              Subtitle="Select a department to read about the specialty and meet our consultants — the same flow as a multispeciality hospital directory."
+              Eyebrow="Centers of excellence"
+              ImageUrl="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1600&q=80" />
+
+    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <p class="mb-8 text-center text-sm text-slate-600">Click any department to view full information and the list of doctors.</p>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            @foreach (var d in SiteContent.Departments)
+            {
+                <DepartmentCard Department="d" />
+            }
+        </div>
+    </section>
+</div>

@@ -1,0 +1,23 @@
+<section class="relative overflow-hidden bg-gradient-to-br from-medical via-medical-dark to-slate-950 py-20 text-white">
+    <div class="pointer-events-none absolute -right-24 top-0 h-72 w-72 rounded-full bg-teal-accent/25 blur-3xl"></div>
+    <div class="pointer-events-none absolute -left-20 bottom-0 h-64 w-64 rounded-full bg-white/10 blur-3xl"></div>
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center">
+            <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal-accent">By the numbers</p>
+            <h2 class="mt-3 font-display text-3xl font-bold sm:text-4xl">A hospital built to scale with care</h2>
+        </div>
+        <div class="mt-14 grid grid-cols-2 gap-6 lg:grid-cols-4">
+            @foreach (var s in SiteContent.Stats)
+            {
+                <div class="reveal rounded-2xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur-sm">
+                    <p class="counter-value font-display text-4xl font-bold sm:text-5xl" data-counter data-counter-target="@NumericPart(s.Value)" data-counter-suffix="@(s.Suffix)">0@(s.Suffix)</p>
+                    <p class="mt-2 text-sm font-medium text-slate-200">@s.Label</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    private static string NumericPart(string v) => new string(v.Where(char.IsDigit).ToArray());
+}

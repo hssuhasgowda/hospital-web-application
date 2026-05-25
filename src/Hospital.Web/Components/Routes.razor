@@ -1,11 +1,18 @@
 <Router AppAssembly="typeof(Program).Assembly">
     <Found Context="routeData">
-        <RouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)" />
+        <RouteView RouteData="routeData" DefaultLayout="typeof(MainLayout)" />
         <FocusOnNavigate RouteData="routeData" Selector="h1" />
     </Found>
     <NotFound>
-        <LayoutView Layout="typeof(Layout.MainLayout)">
-            <p>Sorry, there's nothing at this address.</p>
+        <PageTitle>Not found</PageTitle>
+        <LayoutView Layout="typeof(MainLayout)">
+            <div class="min-h-[50vh] flex flex-col items-center justify-center px-4 py-24 text-center">
+                <h1 class="font-display text-4xl font-bold text-medical mb-4">Page not found</h1>
+                <p class="text-slate-600 mb-8 max-w-md">The page you are looking for may have been moved or does not exist.</p>
+                <a href="/" class="inline-flex items-center gap-2 rounded-full bg-medical px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-medical-dark">
+                    <i class="fa-solid fa-house"></i> Back to home
+                </a>
+            </div>
         </LayoutView>
     </NotFound>
 </Router>

@@ -1,0 +1,105 @@
+<header class="sticky top-0 z-50 border-b border-white/10 bg-white/85 glass-nav shadow-card">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        <a href="/" class="group flex items-center gap-3">
+            <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-medical to-medical-dark text-lg font-bold text-white shadow-soft transition group-hover:scale-105">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </span>
+            <span class="leading-tight">
+                <span class="font-display text-lg font-bold tracking-tight text-medical sm:text-xl">CarePoint Hospital</span>
+                <span class="block text-[11px] font-medium uppercase tracking-[0.2em] text-slate-500">Excellence in Care</span>
+            </span>
+        </a>
+
+        <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+            <a href="/" class="rounded-full px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-teal-soft hover:text-medical">Home</a>
+
+            <details class="nav-dropdown relative">
+                <summary class="flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-teal-soft hover:text-medical [&::-webkit-details-marker]:hidden">
+                    About <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
+                </summary>
+                <div class="absolute left-0 top-full z-50 w-52 pt-2">
+                    <div class="rounded-2xl border border-slate-100 bg-white p-2 shadow-soft">
+                        <a href="/about" class="block rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-medical">Our story</a>
+                        <a href="/about#mission" class="block rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-medical">Mission &amp; vision</a>
+                        <a href="/about#leadership" class="block rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-medical">Leadership</a>
+                    </div>
+                </div>
+            </details>
+
+            <details class="nav-dropdown relative">
+                <summary class="flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-teal-soft hover:text-medical [&::-webkit-details-marker]:hidden">
+                    Departments <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
+                </summary>
+                <div class="absolute left-0 top-full z-50 w-64 pt-2">
+                    <div class="max-h-[min(70vh,24rem)] overflow-y-auto rounded-2xl border border-slate-100 bg-white p-2 shadow-soft">
+                        <a href="/departments" class="block rounded-xl px-3 py-2 text-sm font-bold text-medical hover:bg-slate-50">All departments</a>
+                        <hr class="my-2 border-slate-100" />
+                        @foreach (var dept in SiteContent.Departments)
+                        {
+                            <a href="/departments/@dept.Slug" class="block rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-medical">@dept.Name</a>
+                        }
+                    </div>
+                </div>
+            </details>
+            <a href="/doctors" class="rounded-full px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-teal-soft hover:text-medical">Doctors</a>
+            <a href="/gallery" class="rounded-full px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-teal-soft hover:text-medical">Gallery</a>
+
+            <details class="nav-dropdown relative">
+                <summary class="flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-teal-soft hover:text-medical [&::-webkit-details-marker]:hidden">
+                    Patients <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
+                </summary>
+                <div class="absolute left-0 top-full z-50 w-52 pt-2">
+                    <div class="rounded-2xl border border-slate-100 bg-white p-2 shadow-soft">
+                        <a href="/appointment?mode=visit" class="block rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-medical">Book appointment</a>
+                        <a href="/appointment/first" class="block rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-medical">First visit</a>
+                        <a href="/contact" class="block rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-medical">Contact &amp; hours</a>
+                    </div>
+                </div>
+            </details>
+
+            <a href="/contact" class="rounded-full px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-teal-soft hover:text-medical">Contact</a>
+        </nav>
+
+        <div class="hidden items-center gap-3 lg:flex">
+            <AccountMenu />
+            <a href="tel:+911800000000" class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-medical shadow-sm transition hover:border-medical/30 hover:shadow-md">
+                <i class="fa-solid fa-phone-volume text-teal-accent"></i>
+                <span>1800-000-000</span>
+            </a>
+            <a href="/appointment?mode=visit" class="inline-flex items-center gap-2 rounded-full bg-medical px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition hover:bg-medical-dark">
+                <i class="fa-regular fa-calendar-check"></i> Book visit
+            </a>
+        </div>
+
+        <div class="flex items-center gap-2 lg:hidden">
+            <AccountMenu />
+            <details class="nav-dropdown relative">
+                <summary class="list-none cursor-pointer rounded-2xl border border-slate-200 bg-white p-3 text-medical shadow-sm [&::-webkit-details-marker]:hidden">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </summary>
+                <div class="absolute right-0 mt-3 w-[min(100vw-2rem,20rem)] rounded-2xl border border-slate-100 bg-white p-3 shadow-soft">
+                    <div class="flex flex-col gap-1 text-sm font-medium">
+                        <a href="/" class="rounded-xl px-3 py-2 hover:bg-slate-50">Home</a>
+                        <a href="/about" class="rounded-xl px-3 py-2 hover:bg-slate-50">About</a>
+                        <a href="/about#mission" class="rounded-xl px-3 py-2 hover:bg-slate-50">Mission &amp; vision</a>
+                        <a href="/about#leadership" class="rounded-xl px-3 py-2 hover:bg-slate-50">Leadership</a>
+                        <a href="/departments" class="rounded-xl px-3 py-2 font-semibold text-medical hover:bg-slate-50">All departments</a>
+                        @foreach (var dept in SiteContent.Departments)
+                        {
+                            <a href="/departments/@dept.Slug" class="rounded-xl px-3 py-2 pl-5 text-slate-600 hover:bg-slate-50">@dept.Name</a>
+                        }
+                        <a href="/doctors" class="rounded-xl px-3 py-2 hover:bg-slate-50">Doctors</a>
+                        <a href="/gallery" class="rounded-xl px-3 py-2 hover:bg-slate-50">Gallery</a>
+                        <a href="/appointment?mode=visit" class="rounded-xl px-3 py-2 hover:bg-slate-50">Book appointment</a>
+                        <a href="/appointment/first" class="rounded-xl px-3 py-2 hover:bg-slate-50">First visit</a>
+                        <a href="/contact" class="rounded-xl px-3 py-2 hover:bg-slate-50">Contact</a>
+                        <hr class="my-2 border-slate-100" />
+                        <a href="tel:+911800000000" class="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-soft px-3 py-2 text-medical">
+                            <i class="fa-solid fa-phone"></i> Emergency line
+                        </a>
+                    </div>
+                </div>
+            </details>
+        </div>
+    </div>
+</header>

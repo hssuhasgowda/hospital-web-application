@@ -1,0 +1,23 @@
+<aside class="reveal rounded-2xl border border-slate-100 bg-white p-5 shadow-card lg:sticky lg:top-24">
+    <p class="text-xs font-bold uppercase tracking-[0.22em] text-teal-accent">Our departments</p>
+    <h2 class="mt-2 font-display text-lg font-bold text-slate-900">Explore specialties</h2>
+    <ul class="mt-4 max-h-[28rem] space-y-1 overflow-y-auto pr-1 text-sm">
+        @foreach (var dept in SiteContent.Departments)
+        {
+            var isActive = string.Equals(dept.Slug, ActiveSlug, StringComparison.OrdinalIgnoreCase);
+            <li>
+                <a href="/departments/@dept.Slug"
+                   class="block rounded-xl px-3 py-2.5 font-medium transition @(isActive ? "bg-medical text-white shadow-soft" : "text-slate-700 hover:bg-slate-50 hover:text-medical")">
+                    @dept.Name
+                </a>
+            </li>
+        }
+    </ul>
+    <a href="/appointment?mode=visit" class="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-medical px-4 py-3 text-sm font-bold text-white shadow-soft transition hover:bg-medical-dark">
+        <i class="fa-regular fa-calendar-check"></i> Book appointment
+    </a>
+</aside>
+
+@code {
+    [Parameter] public string? ActiveSlug { get; set; }
+}
